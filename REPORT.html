@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>گزارش فنی پروژه سامانه مدیریت آکادمی جادوگری (Wizard Academy)</title>
+  <style>
+    :root {
+      --bg: #0d1321;
+      --card: #151e30;
+      --card-2: #1c273e;
+      --text: #eef2fa;
+      --muted: #9fb0cd;
+      --gold: #f5b841;
+      --blue: #4da3ff;
+      --green: #2ec486;
+      --red: #e05353;
+      --border: #2a3b5c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      padding: 28px 18px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #16233d 0%, #0f1728 100%);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--gold);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      color: var(--gold);
+      font-size: 26px;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 12px 0;
+      color: var(--gold);
+      font-size: 19px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    h3 {
+      color: var(--blue);
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #0f1728;
+      color: #ffd06b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      direction: ltr;
+      display: inline-block;
+    }
+    .formula {
+      direction: ltr;
+      text-align: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-family: Consolas, monospace;
+      color: var(--gold);
+      font-size: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 12.8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    th {
+      background: var(--card-2);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    td.num { direction: ltr; font-family: Consolas, monospace; }
+    td.pass { color: var(--green); font-weight: 700; direction: ltr; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .kpi {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .lbl { color: var(--muted); font-size: 12px; }
+    .kpi .val { color: var(--gold); font-size: 22px; font-weight: 800; direction: ltr; text-align: right; }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 12px;
+    }
+    .chart-box {
+      background: #0f1728;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .chart-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .chart-box .cap {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    ul, ol { padding-right: 22px; }
+    li { margin-bottom: 5px; }
+    @media print {
+      body { background: #ffffff; color: #111827; padding: 0; }
+      header, section, .kpi, .formula, .chart-box {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      h1, h2, th, .kpi .val, .formula { color: #1e293b !important; }
+      th { background: #f1f5f9 !important; }
+      h3 { color: #0f4c81 !important; }
+      code { background: #f1f5f9; color: #0f1728; }
+      .chart-box img { filter: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>گزارش فنی پروژه: سامانه مدیریت آکادمی جادوگری (Wizard Academy)</h1>
+    <p>هسته ساختار داده: درخت قرمز-سیاه (Red-Black Tree) پیاده‌سازی‌شده از صفر به زبان Python | مرتب‌سازی دستی Merge Sort | هرم بیشینه دستی CustomMaxHeap | رابط دسکتاپ تمام‌فارسی (pywebview + React + D3.js + ECharts)</p>
+  </header>
+
+  <section>
+    <h2>۱. خلاصه اجرایی و شاخص‌های کلیدی</h2>
+    <p>این سامانه تمام قابلیت‌های خواسته‌شده در صورت مسئله شامل مدیریت جادوگران، پیاده‌سازی کامل درخت جست‌وجوی خودمتوازن، سه روش پیمایش، جست‌وجوی بازه‌ای، رتبه‌بندی و فیلتر، سامانه مسابقات جادوگری، ذخیره و بازیابی JSON، رابط دسکتاپ تعاملی تمام‌فارسی (pywebview + React + D3.js + ECharts) و تحلیل تجربی کارایی روی داده‌های تا ۱۰٬۰۰۰ جادوگر را بدون استفاده از پایگاه داده، <code>sort()</code>، <code>sorted()</code>، <code>heapq</code> یا جایگزینی درخت با <code>dict</code>/<code>set</code> پیاده‌سازی کرده است.</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="lbl">ارتفاع در ۱۰٬۰۰۰ درج صعودی</div><div class="val">24 / 26.58</div></div>
+      <div class="kpi"><div class="lbl">میانگین جست‌وجو (N=10,000)</div><div class="val">1.61 µs</div></div>
+      <div class="kpi"><div class="lbl">عملیات اصلی در درخت</div><div class="val">O(log n)</div></div>
+      <div class="kpi"><div class="lbl">وابستگی خارجی</div><div class="val">0 (Pure Stdlib)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>۲. ساختار داده اصلی: درخت قرمز-سیاه (Red-Black Tree)</h2>
+    <p>در این پروژه به‌جای BST معمولی، <strong>Red-Black Tree</strong> مطابق مرجع استاندارد CLRS (فصل ۱۳) با گره نگهبان مشترک <code>self.NIL</code> از صفر پیاده‌سازی شده است تا حتی در بدترین ترتیب درج (شناسه‌های کاملاً صعودی یا نزولی) پیچیدگی زمانی عملیات اصلی در بدترین حالت <code>O(log n)</code> باقی بماند.</p>
+    <ul>
+      <li>هر گره دارای رنگ <code>RED</code> یا <code>BLACK</code> است.</li>
+      <li>گره ریشه (<code>root</code>) همواره <code>BLACK</code> است.</li>
+      <li>تمام گره‌های برگ نگهبان (<code>self.NIL</code>) دارای رنگ <code>BLACK</code> هستند.</li>
+      <li>هیچ گره <code>RED</code> نمی‌تواند فرزند <code>RED</code> داشته باشد.</li>
+      <li>ارتفاع سیاه در تمام مسیرهای ریشه تا برگ‌های <code>NIL</code> یکسان است.</li>
+    </ul>
+    <div class="formula">h &le; 2 &middot; log<sub>2</sub>(n + 1)</div>
+  </section>
+
+  <section>
+    <h2>۳. الگوریتم‌های پیاده‌سازی‌شده و فرمول مسابقات</h2>
+    <ul>
+      <li><strong>چرخش‌ها و اصلاح درج (<code>_insert_fixup</code>):</strong> شامل ۳ حالت استاندارد (عمو قرمز، مثلثی و خطی) و حالات متقارن چپ/راست همراه با شمارش دقیق چرخش‌های چپ و راست.</li>
+      <li><strong>حذف با پوشش کامل ۳ حالت BST (<code>delete</code>):</strong> تفکیک صریح <code>no_children</code>، <code>one_child_left/right</code> و <code>two_children</code> (با جانشین درون‌ترتیبی) و اصلاح ارتفاع سیاه با <code>_delete_fixup</code> در ۴ حالت استاندارد.</li>
+      <li><strong>پیمایش‌ها:</strong> پیاده‌سازی <code>Inorder</code> (مرتب صعودی)، <code>Preorder</code> (ساختار از ریشه به فرزندان) و <code>Postorder</code> (فرزندان پیش از والد).</li>
+      <li><strong>جست‌وجوی بازه‌ای هرس‌شده:</strong> تنها وارد زیردرخت‌هایی می‌شود که احتمال هم‌پوشانی با <code>[low_id, high_id]</code> دارند و خروجی صعودی با پیچیدگی <code>O(log n + k)</code> برمی‌گرداند.</li>
+      <li><strong>مرتب‌سازی دستی (<code>merge_sort</code>):</strong> الگوریتم پایدار با پیچیدگی تضمینی <code>O(n log n)</code> بدون استفاده از توابع آماده مرتب‌سازی پایتون.</li>
+      <li><strong>هرم بیشینه دستی (<code>CustomMaxHeap</code>):</strong> با ساخت پایین‌به‌بالای Floyd در زمان <code>O(n)</code> و استخراج ۱۰ جادوگر برتر در <code>O(n + k log n)</code> بدون کتابخانه <code>heapq</code>.</li>
+    </ul>
+    <div class="formula">Experience Level = min(Experience / 100, 100)<br/>Score = 0.7 &times; Power Level + 0.3 &times; Experience Level</div>
+  </section>
+
+  <section>
+    <h2>۴. تحلیل پیچیدگی زمانی و فضایی</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>عملیات</th>
+          <th>بهترین حالت</th>
+          <th>میانگین</th>
+          <th>بدترین حالت</th>
+          <th>حافظه اضافی</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>درج (Insert)</td><td class="num">O(1)</td><td class="num">O(log n)</td><td class="num">O(log n)</td><td class="num">O(1)</td></tr>
+        <tr><td>جست‌وجو (Search)</td><td class="num">O(1)</td><td class="num">O(log n)</td><td class="num">O(log n)</td><td class="num">O(1)</td></tr>
+        <tr><td>حذف (Delete)</td><td class="num">O(log n)</td><td class="num">O(log n)</td><td class="num">O(log n)</td><td class="num">O(1)</td></tr>
+        <tr><td>کمینه / بیشینه (Min / Max)</td><td class="num">O(1)</td><td class="num">O(log n)</td><td class="num">O(log n)</td><td class="num">O(1)</td></tr>
+        <tr><td>ارتفاع / تعداد گره / تعداد برگ</td><td class="num">O(n)</td><td class="num">O(n)</td><td class="num">O(n)</td><td class="num">O(log n)</td></tr>
+        <tr><td>پیمایش‌های Inorder / Preorder / Postorder</td><td class="num">O(n)</td><td class="num">O(n)</td><td class="num">O(n)</td><td class="num">O(n)</td></tr>
+        <tr><td>جست‌وجوی بازه‌ای (Range Search)</td><td class="num">O(log n)</td><td class="num">O(log n + k)</td><td class="num">O(log n + k)</td><td class="num">O(log n + k)</td></tr>
+        <tr><td>Merge Sort دستی</td><td class="num">O(n log n)</td><td class="num">O(n log n)</td><td class="num">O(n log n)</td><td class="num">O(n)</td></tr>
+        <tr><td>۱۰ جادوگر برتر (CustomMaxHeap)</td><td class="num">O(n)</td><td class="num">O(n + k log n)</td><td class="num">O(n + k log n)</td><td class="num">O(n)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>۵. نتایج واقعی بنچمارک (میانگین ۳ تکرار روی Python 3.12.2)</h2>
+
+    <h3>۵.۱. شناسه‌های تصادفی (Random IDs)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>N</th><th>ارتفاع</th><th>BH</th><th>برگ</th><th>چرخش L/R</th><th>تغییر رنگ</th>
+          <th>درج (ms)</th><th>جست‌وجو (ms)</th><th>حذف (ms)</th>
+          <th>In (ms)</th><th>Pre (ms)</th><th>Post (ms)</th><th>وضعیت</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">100</td><td class="num">8</td><td class="num">4</td><td class="num">45</td><td class="num">26 / 24</td><td class="num">204</td><td class="num">0.163</td><td class="num">0.049</td><td class="num">0.144</td><td class="num">0.017</td><td class="num">0.016</td><td class="num">0.017</td><td class="pass">PASS</td></tr>
+        <tr><td class="num">1,000</td><td class="num">12</td><td class="num">6</td><td class="num">430</td><td class="num">279 / 287</td><td class="num">2,289</td><td class="num">1.892</td><td class="num">0.739</td><td class="num">1.554</td><td class="num">0.155</td><td class="num">0.154</td><td class="num">0.163</td><td class="pass">PASS</td></tr>
+        <tr><td class="num">5,000</td><td class="num">15</td><td class="num">8</td><td class="num">2,142</td><td class="num">1,456 / 1,458</td><td class="num">11,672</td><td class="num">13.336</td><td class="num">5.179</td><td class="num">10.164</td><td class="num">0.787</td><td class="num">0.803</td><td class="num">0.875</td><td class="pass">PASS</td></tr>
+        <tr><td class="num">10,000</td><td class="num">17</td><td class="num">9</td><td class="num">4,259</td><td class="num">2,865 / 2,931</td><td class="num">23,126</td><td class="num">36.371</td><td class="num">16.109</td><td class="num">23.425</td><td class="num">2.405</td><td class="num">2.178</td><td class="num">2.537</td><td class="pass">PASS</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۵.۲. شناسه‌های صعودی متوالی (Sequential IDs)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>N</th><th>ارتفاع</th><th>کران نظری</th><th>BH</th><th>برگ</th><th>چرخش L/R</th><th>تغییر رنگ</th>
+          <th>درج (ms)</th><th>جست‌وجو (ms)</th><th>حذف (ms)</th>
+          <th>In (ms)</th><th>Pre (ms)</th><th>Post (ms)</th><th>وضعیت</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">100</td><td class="num">11</td><td class="num">13.32</td><td class="num">6</td><td class="num">50</td><td class="num">89 / 0</td><td class="num">445</td><td class="num">0.286</td><td class="num">0.077</td><td class="num">0.216</td><td class="num">0.026</td><td class="num">0.025</td><td class="num">0.026</td><td class="pass">PASS</td></tr>
+        <tr><td class="num">1,000</td><td class="num">17</td><td class="num">19.93</td><td class="num">9</td><td class="num">500</td><td class="num">983 / 0</td><td class="num">4,909</td><td class="num">2.640</td><td class="num">0.752</td><td class="num">1.847</td><td class="num">0.158</td><td class="num">0.169</td><td class="num">0.204</td><td class="pass">PASS</td></tr>
+        <tr><td class="num">5,000</td><td class="num">22</td><td class="num">24.58</td><td class="num">11</td><td class="num">2,500</td><td class="num">4,978 / 0</td><td class="num">24,886</td><td class="num">15.629</td><td class="num">5.242</td><td class="num">10.732</td><td class="num">0.770</td><td class="num">0.992</td><td class="num">1.048</td><td class="pass">PASS</td></tr>
+        <tr><td class="num">10,000</td><td class="num">24</td><td class="num">26.58</td><td class="num">12</td><td class="num">5,000</td><td class="num">9,976 / 0</td><td class="num">49,877</td><td class="num">37.108</td><td class="num">12.195</td><td class="num">20.549</td><td class="num">1.544</td><td class="num">1.643</td><td class="num">1.714</td><td class="pass">PASS</td></tr>
+      </tbody>
+    </table>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <img src="benchmarks/rbt_operations_random.svg" alt="Random IDs operations chart" />
+        <div class="cap">شکل ۱: زمان کل عملیات درج، جست‌وجو و حذف روی شناسه‌های تصادفی (ms)</div>
+      </div>
+      <div class="chart-box">
+        <img src="benchmarks/rbt_operations_sequential.svg" alt="Sequential IDs operations chart" />
+        <div class="cap">شکل ۲: زمان کل عملیات روی شناسه‌های صعودی متوالی — اثبات پایداری O(log n)</div>
+      </div>
+      <div class="chart-box">
+        <img src="benchmarks/rbt_traversals.svg" alt="Traversals chart" />
+        <div class="cap">شکل ۳: مقایسه زمان اجرای پیمایش‌های Inorder، Preorder و Postorder</div>
+      </div>
+      <div class="chart-box">
+        <img src="benchmarks/rbt_height_vs_bound.svg" alt="Height vs bound chart" />
+        <div class="cap">شکل ۴: مقایسه ارتفاع واقعی درخت قرمز-سیاه (درج صعودی) با کران نظری 2·log2(N+1)</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>۶. جمع‌بندی و تأیید انطباق با محدودیت‌های پروژه</h2>
+    <ul>
+      <li><strong>عدم استفاده از پایگاه داده:</strong> هیچ کتابخانه دیتابیسی مانند <code>sqlite3</code> استفاده نشده است.</li>
+      <li><strong>پیاده‌سازی دستی:</strong> درخت قرمز-سیاه، <code>Merge Sort</code> و <code>CustomMaxHeap</code> همگی از صفر نوشته شده‌اند.</li>
+      <li><strong>انطباق با محدودیت‌های پیاده‌سازی:</strong> در کل پروژه هیچ فراخوانی <code>.sort()</code>، <code>sorted()</code> یا واردسازی <code>heapq</code> وجود ندارد و در ماژول‌های هسته هیچ <code>dict</code> یا <code>set</code> استفاده نشده است.</li>
+      <li><strong>ویژگی‌های امتیازی پیاده‌سازی‌شده:</strong> انتخاب Red-Black Tree به‌جای BST ساده، پیاده‌سازی هرم بیشینه دستی، رابط دسکتاپ تمام‌فارسی و تعاملی (<code>pywebview + React + D3.js + ECharts</code>) با بازپخش انیمیشن چرخش‌ها و نمودار بنچمارک، و ذخیره/بازیابی JSON.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

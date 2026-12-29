@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3efe8;
+  --bg-inset: #eae5dc;
+  --border: #e5dfd3;
+  --border-strong: #cfc5b3;
+  --ink: #16191f;
+  --ink-secondary: #4a4f5c;
+  --ink-muted: #787e8c;
+
+  --crimson: #c02d3a;
+  --crimson-soft: #fcecef;
+  --obsidian: #1d2432;
+  --obsidian-ring: #475569;
+  --indigo: #2451d6;
+  --indigo-soft: #edf1ff;
+  --emerald: #0e8359;
+  --emerald-soft: #e8f7f1;
+  --amber: #b45309;
+  --amber-soft: #fef4e2;
+  --sky: #026aa2;
+  --sky-soft: #e6f4fb;
+  --plum: #6d28d9;
+  --plum-soft: #f2ecfe;
+
+  --shadow-xs: 0 1px 2px rgba(22, 25, 31, 0.04);
+  --shadow-sm: 0 1px 3px rgba(22, 25, 31, 0.05), 0 6px 18px -10px rgba(22, 25, 31, 0.08);
+  --shadow-lg: 0 20px 55px -20px rgba(22, 25, 31, 0.2), 0 4px 14px -4px rgba(22, 25, 31, 0.08);
+  --canvas-dot: rgba(22, 25, 31, 0.065);
+  --glass-bg: rgba(255, 255, 255, 0.82);
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #0e1015;
+  --bg-surface: #161921;
+  --bg-subtle: #1e222d;
+  --bg-inset: #0a0c10;
+  --border: #262c38;
+  --border-strong: #394152;
+  --ink: #f3f1ec;
+  --ink-secondary: #b7bac4;
+  --ink-muted: #7f8596;
+
+  --crimson: #e34c5d;
+  --crimson-soft: rgba(227, 76, 93, 0.14);
+  --obsidian: #252d3f;
+  --obsidian-ring: #90a0bd;
+  --indigo: #6b93ff;
+  --indigo-soft: rgba(107, 147, 255, 0.14);
+  --emerald: #34c38f;
+  --emerald-soft: rgba(52, 195, 143, 0.14);
+  --amber: #e6a83c;
+  --amber-soft: rgba(230, 168, 60, 0.14);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.14);
+  --plum: #a78bfa;
+  --plum-soft: rgba(167, 139, 250, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25), 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.72), 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+  --canvas-dot: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(22, 25, 33, 0.84);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.surface-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--border);
+}
+
+.dot-grid-bg {
+  background-image: radial-gradient(var(--canvas-dot) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Custom sleek range input */
+input[type="range"].atelier-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].atelier-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--indigo);
+  border: 3px solid var(--bg-surface);
+  box-shadow: 0 2px 8px rgba(36, 81, 214, 0.35);
+  transition: transform 150ms ease;
+}
+input[type="range"].atelier-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Focus ring */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.35;
+  }
+}
+
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 1.3s ease-in-out infinite;
+}

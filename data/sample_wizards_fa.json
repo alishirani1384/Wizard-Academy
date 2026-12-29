@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "wizards": [
+    {
+      "wizard_id": 1005,
+      "name": "سورن ستاره‌ریز",
+      "age": 16,
+      "house": "Air",
+      "magic_type": "Air Magic",
+      "power_level": 45,
+      "experience": 900,
+      "rank": "Beginner",
+      "spells": [
+        "تندباد",
+        "گام آسمانی"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1008,
+      "name": "آوا سبزبرگ",
+      "age": 15,
+      "house": "Earth",
+      "magic_type": "Healing Magic",
+      "power_level": 34,
+      "experience": 400,
+      "rank": "Beginner",
+      "spells": [
+        "مرهم مهتاب",
+        "شکوفه جان"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1010,
+      "name": "کیانا برف‌باد",
+      "age": 17,
+      "house": "Water",
+      "magic_type": "Water Magic",
+      "power_level": 68,
+      "experience": 2500,
+      "rank": "Intermediate",
+      "spells": [
+        "نیزه یخ",
+        "موج سهمگین"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1014,
+      "name": "لیورا نقره‌خار",
+      "age": 18,
+      "house": "Water",
+      "magic_type": "Healing Magic",
+      "power_level": 72,
+      "experience": 3200,
+      "rank": "Intermediate",
+      "spells": [
+        "مه شفابخش",
+        "حصار آب"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1018,
+      "name": "النا ماه‌نشان",
+      "age": 19,
+      "house": "Water",
+      "magic_type": "Healing Magic",
+      "power_level": 84,
+      "experience": 5400,
+      "rank": "Advanced",
+      "spells": [
+        "مه شفابخش",
+        "شکوفه جان",
+        "حصار آب"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1024,
+      "name": "فرهاد اخگرزاد",
+      "age": 20,
+      "house": "Fire",
+      "magic_type": "Fire Magic",
+      "power_level": 77,
+      "experience": 4100,
+      "rank": "Advanced",
+      "spells": [
+        "گلوله آتشین",
+        "نواختر اخگر",
+        "شعله خورشید"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1029,
+      "name": "آرش شب‌شکوفه",
+      "age": 21,
+      "house": "Fire",
+      "magic_type": "Dark Magic",
+      "power_level": 86,
+      "experience": 5100,
+      "rank": "Advanced",
+      "spells": [
+        "پیکان سایه",
+        "گام تهی",
+        "سپر اخگر"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1031,
+      "name": "بردیا مه‌باف",
+      "age": 26,
+      "house": "Air",
+      "magic_type": "Dark Magic",
+      "power_level": 91,
+      "experience": 8000,
+      "rank": "Master",
+      "spells": [
+        "نفرین شب",
+        "پرده خیال",
+        "گام تهی"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1035,
+      "name": "آرمین آتش‌پور",
+      "age": 21,
+      "house": "Fire",
+      "magic_type": "Fire Magic",
+      "power_level": 92,
+      "experience": 6800,
+      "rank": "Master",
+      "spells": [
+        "گلوله آتشین",
+        "شعله خورشید",
+        "سپر اخگر"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1042,
+      "name": "نادیا سپیده‌دم",
+      "age": 22,
+      "house": "Earth",
+      "magic_type": "Healing Magic",
+      "power_level": 88,
+      "experience": 6200,
+      "rank": "Master",
+      "spells": [
+        "شکوفه جان",
+        "مرهم مهتاب",
+        "پوست آهنین"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1045,
+      "name": "یلدا رازداری",
+      "age": 19,
+      "house": "Water",
+      "magic_type": "Illusion Magic",
+      "power_level": 75,
+      "experience": 3600,
+      "rank": "Advanced",
+      "spells": [
+        "تصویر آینه",
+        "پرده خیال"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1048,
+      "name": "پریسا خورشیدبرج",
+      "age": 20,
+      "house": "Fire",
+      "magic_type": "Arcane Magic",
+      "power_level": 95,
+      "experience": 8300,
+      "rank": "Master",
+      "spells": [
+        "پرتو رمزی",
+        "نواختر ستاره",
+        "توقف زمان"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1050,
+      "name": "رامین آهن‌ریشه",
+      "age": 24,
+      "house": "Earth",
+      "magic_type": "Earth Magic",
+      "power_level": 81,
+      "experience": 5900,
+      "rank": "Advanced",
+      "spells": [
+        "میخ سنگین",
+        "زلزله خاموش",
+        "پوست آهنین"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1057,
+      "name": "ماهان آسمان‌پیما",
+      "age": 19,
+      "house": "Air",
+      "magic_type": "Air Magic",
+      "power_level": 70,
+      "experience": 2900,
+      "rank": "Intermediate",
+      "spells": [
+        "خیزش طوفان",
+        "گام آسمانی"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1062,
+      "name": "داریا سایه‌گر",
+      "age": 23,
+      "house": "Air",
+      "magic_type": "Dark Magic",
+      "power_level": 89,
+      "experience": 7200,
+      "rank": "Master",
+      "spells": [
+        "پیکان سایه",
+        "گام تهی",
+        "نفرین شب"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1066,
+      "name": "امید جاویدشعله",
+      "age": 22,
+      "house": "Fire",
+      "magic_type": "Fire Magic",
+      "power_level": 83,
+      "experience": 4900,
+      "rank": "Advanced",
+      "spells": [
+        "شعله خورشید",
+        "سپر اخگر"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1071,
+      "name": "سلنا رمزنویس",
+      "age": 25,
+      "house": "Water",
+      "magic_type": "Arcane Magic",
+      "power_level": 98,
+      "experience": 9600,
+      "rank": "Master",
+      "spells": [
+        "توقف زمان",
+        "نواختر ستاره",
+        "حصار آب"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1080,
+      "name": "طاها سنگ‌سپر",
+      "age": 18,
+      "house": "Earth",
+      "magic_type": "Earth Magic",
+      "power_level": 56,
+      "experience": 1700,
+      "rank": "Intermediate",
+      "spells": [
+        "میخ سنگین",
+        "پوست آهنین"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1088,
+      "name": "روژان ژرف‌آب",
+      "age": 17,
+      "house": "Water",
+      "magic_type": "Water Magic",
+      "power_level": 61,
+      "experience": 2100,
+      "rank": "Intermediate",
+      "spells": [
+        "موج سهمگین",
+        "نیزه یخ"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "wizard_id": 1095,
+      "name": "زهرا بادپیما",
+      "age": 16,
+      "house": "Air",
+      "magic_type": "Illusion Magic",
+      "power_level": 52,
+      "experience": 1200,
+      "rank": "Beginner",
+      "spells": [
+        "جرقه ذهن",
+        "تصویر آینه"
+      ],
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    }
+  ],
+  "matches": []
+}
